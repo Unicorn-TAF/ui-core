@@ -11,7 +11,7 @@ namespace Unicorn.UI.Core.Matchers.IControlMatchers
     public class IsEmptyControlsListMatcher<T> : TypeSafeMatcher<IList<T>> where T : IControl
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ControlListEmptyMatcher"/> class.
+        /// Initializes a new instance of the <see cref="IsEmptyControlsListMatcher{T}"/> class.
         /// </summary>
         public IsEmptyControlsListMatcher()
         {

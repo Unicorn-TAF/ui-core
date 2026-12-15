@@ -10,7 +10,7 @@ namespace Unicorn.UI.Core.Matchers.IControlMatchers
     public class ControlExistsMatcher<T> : TypeSafeMatcher<T> where T : IControl
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ControlExistsMatcher"/> class.
+        /// Initializes a new instance of the <see cref="ControlExistsMatcher{T}"/> class.
         /// </summary>
         public ControlExistsMatcher()
         {

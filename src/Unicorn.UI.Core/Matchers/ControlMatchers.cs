@@ -53,7 +53,7 @@ namespace Unicorn.UI.Core.Matchers
         /// <summary>
         /// Matcher to check if UI controls list is empty (Works only for PageObject described controls!).
         /// </summary>
-        /// <returns><see cref="ControlListEmptyMatcher{T}"/> instance</returns>
+        /// <returns><see cref="IsEmptyControlsListMatcher{T}"/> instance</returns>
         public IsEmptyControlsListMatcher<T> IsEmptyControlsList<T>() where T : IControl =>
             new IsEmptyControlsListMatcher<T>();
 

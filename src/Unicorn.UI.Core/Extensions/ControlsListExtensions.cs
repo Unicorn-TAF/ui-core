@@ -95,10 +95,10 @@ namespace Unicorn.UI.Core.Extensions
 
         /// <summary>
         /// Checks if controls list is empty in page object immediately ignoring implicitly wait.<br/>
-        /// Works only for controls list located by <see cref="FindAttribute"/>.
+        /// Works only for controls list located by FindAttribute/>.
         /// </summary>
         /// <typeparam name="T">control type (should implement <see cref="IControl"/>)</typeparam>
-        /// <param name="control">Control instance</param>
+        /// <param name="controlsList">Controls list instance</param>
         /// <returns>true - if control exists; otherwise - false</returns>
         internal static bool IsEmpty<T>(this ControlsList<T> controlsList) where T : IControl
         {
