@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Unicorn.UI.Core.Controls;
 using Unicorn.UI.Core.Controls.Interfaces;
 using Unicorn.UI.Core.Matchers.IControlMatchers;
 using Unicorn.UI.Core.Matchers.TypifiedMatchers;
@@ -45,9 +46,16 @@ namespace Unicorn.UI.Core.Matchers
         /// <summary>
         /// Matcher to check if UI control exists (Works only for PageObject described controls!).
         /// </summary>
-        /// <returns><see cref="ControlExistsMatcher"/> instance</returns>
-        public ControlExistsMatcher ExistsInPageObject() =>
-            new ControlExistsMatcher();
+        /// <returns><see cref="ControlExistsMatcher{T}"/> instance</returns>
+        public ControlExistsMatcher<T> ExistsInPageObject<T>() where T : IControl =>
+            new ControlExistsMatcher<T>();
+
+        /// <summary>
+        /// Matcher to check if UI controls list is empty (Works only for PageObject described controls!).
+        /// </summary>
+        /// <returns><see cref="ControlListEmptyMatcher{T}"/> instance</returns>
+        public IsEmptyControlsListMatcher<T> IsEmptyControlsList<T>() where T : IControl =>
+            new IsEmptyControlsListMatcher<T>();
 
         /// <summary>
         /// Matcher to check if <see cref="ISelectable"/> UI control is selected.

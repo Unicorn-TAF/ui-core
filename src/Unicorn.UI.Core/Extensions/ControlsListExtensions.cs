@@ -1,6 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using Unicorn.UI.Core.Controls;
+using Unicorn.UI.Core.Driver;
 
 namespace Unicorn.UI.Core.Extensions
 {
@@ -40,7 +42,7 @@ namespace Unicorn.UI.Core.Extensions
         }
 
         /// <summary>
-        /// Determines whether list of controls has any control with specified text or not. 
+        /// Determines whether list of controls has any control with specified text or not.
         /// When searching for the control its trimmed textContent is used.
         /// </summary>
         /// <typeparam name="T">desired control type</typeparam>
@@ -51,7 +53,7 @@ namespace Unicorn.UI.Core.Extensions
             AnyWithText(controlsList, text, true);
 
         /// <summary>
-        /// Determines whether list of controls has any control with specified text or not. 
+        /// Determines whether list of controls has any control with specified text or not.
         /// When searching for the control its trimmed textContent is used.
         /// </summary>
         /// <typeparam name="T">desired control type</typeparam>
@@ -90,5 +92,25 @@ namespace Unicorn.UI.Core.Extensions
         /// <returns>true - if control with specified text content exists in list; otherwise - false</returns>
         public static bool AnyWithAttributeContains<T>(this IEnumerable<T> controlsList, string attribute, string expectedPart) where T : IControl =>
             controlsList.Any(b => b.GetAttribute(attribute).Contains(expectedPart));
+
+        /// <summary>
+        /// Checks if controls list is empty in page object immediately ignoring implicitly wait.<br/>
+        /// Works only for controls list located by <see cref="FindAttribute"/>.
+        /// </summary>
+        /// <typeparam name="T">control type (should implement <see cref="IControl"/>)</typeparam>
+        /// <param name="control">Control instance</param>
+        /// <returns>true - if control exists; otherwise - false</returns>
+        internal static bool IsEmpty<T>(this ControlsList<T> controlsList) where T : IControl
+        {
+            ISearchContext context = controlsList.GetType()
+                .GetField(InternalResources.ListParentContext, BindingFlags.NonPublic | BindingFlags.Instance)
+                .GetValue(controlsList) as ISearchContext;
+
+            ByLocator locator = controlsList.GetType()
+                .GetField(InternalResources.ListLocator, BindingFlags.NonPublic | BindingFlags.Instance)
+                .GetValue(controlsList) as ByLocator;
+
+            return !context.TryGetChild<T>(locator);
+        }
     }
 }

@@ -7,7 +7,7 @@ namespace Unicorn.UI.Core.Matchers.IControlMatchers
     /// <summary>
     /// Matcher to check if UI control exists.
     /// </summary>
-    public class ControlExistsMatcher : TypeSafeMatcher<IControl>
+    public class ControlExistsMatcher<T> : TypeSafeMatcher<T> where T : IControl
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ControlExistsMatcher"/> class.
@@ -26,7 +26,7 @@ namespace Unicorn.UI.Core.Matchers.IControlMatchers
         /// </summary>
         /// <param name="actual">UI control under check</param>
         /// <returns>true - if control exists; otherwise - false</returns>
-        public override bool Matches(IControl actual)
+        public override bool Matches(T actual)
         {
             if (actual == null)
             {
